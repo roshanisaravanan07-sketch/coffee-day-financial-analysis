@@ -7,7 +7,7 @@ I,B,F,O,D,R,T,S,A,H='Income_Statement','Balance_Sheet','Cash_Flow','Other_Data',
 sc=['Base','Downside','Recovery']; m=lambda k,r:row('Model_'+k,r,'CDEF')
 d=dict(Y=['FY18','FY19','FY20','FY21','FY22','FY23','FY24','FY25','FY26'],rev=row(I,5),ebitda=row(I,12),pbe=row(I,17),exc=row(I,18),assoc=row(I,19),pat=row(I,24),tax=[a+b for a,b in zip(row(I,21),row(I,22))],
  fin=row(I,16),debt=row(B,47),eq=row(B,32),nci=row(B,31),cash=[a+b for a,b in zip(row(B,20),row(B,21))],taxl=row(B,41),leaseL=row(B,48),
- cfo=row(F,9),capex=row(F,10),rep=row(F,20),intp=row(F,21),lease=row(F,22),fd=row(F,15),macel=row(O,6),accr=row(O,9),cafes=row(O,18),vend=row(O,21),cdgl=row(O,24),aeq=row(D,26),z=row(D,10),az=row(D,20),
+ cfo=row(F,9),capex=row(F,10),rep=row(F,20),intp=row(F,21),lease=row(F,22),fd=row(F,15),macel=row(O,6),macelT=O['K7'].value if not isinstance(O,str) else v(O,'K7'),accr=row(O,9),cafes=row(O,18),vend=row(O,21),cdgl=row(O,24),aeq=row(D,26),z=row(D,10),az=row(D,20),
  em=row(R,8),gm=row(R,7),cr=row(R,14),qr=row(R,15),dx=row(R,17),ic=row(R,18),g=row(R,6),roce=row(R,11),nm=row(R,9),cd=row(R,19),land=v(O,'K8'),recov=v(O,'K14'),unrec=row(O,10),pbeAdj=row(D,52),
  h1=dict(rev=v(O,'C42'),revP=v(O,'D42'),em=v(O,'C56'),emP=v(O,'D56'),eb=v(O,'C55'),ebP=v(O,'D55'),mat=v(H,'E18'),pbe=v(O,'C49'),pbeP=v(O,'D49')),matFY26=v(H,'D18'),
  debtFall=[[v(D,f'A{r}'),v(D,f'C{r}')] for r in range(42,48)],fdShare=v(D,'C39'),

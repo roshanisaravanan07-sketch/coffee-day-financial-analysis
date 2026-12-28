@@ -32,11 +32,11 @@ Coffee Day Enterprises reported a profit after tax (PAT) of Rs 210 crore in FY26
 
 1. **The cafes make operating money.** FY26 EBITDA was Rs 136 crore, and margin improved in the first half of FY27.
 2. **FY26 PAT is mostly one-off.** Before exceptional items there was a loss of Rs 48 crore.
-3. **The biggest risk is one receivable.** MACEL, a promoter-linked company, owes more than the group's total equity.
-4. **Operations alone cannot repay the loans** in any scenario. FY29 DSCR is 0.66x (Base), 0.15x (Downside) and 0.58x (Recovery). The Base case needs Rs 30 crore of outside money.
+3. **The biggest risk is one receivable.** The consolidated balance sheet carries Rs 3,254 crore due from MACEL, a promoter-linked company. That is more than total equity. Total dues, including those owed to a joint venture, are Rs 3,357 crore.
+4. **In all three FY29 scenarios modelled, operating cash generation is insufficient to cover the assumed debt service.** FY29 debt service coverage (DSCR) is 0.66x (Base), 0.15x (Downside) and 0.58x (Recovery). The Base case needs Rs 30 crore of outside money.
 5. **With four actions, Base DSCR would be about 1.06x after tax** (0.66x before the plan, 1.21x before tax on the savings). This depends on completing a loan settlement that is not fully funded and on meeting every cost target.
 
-FY19 is not fully comparable with later years, because Sical Logistics, Way2Wealth and Global Village left the group. EBITDA margins before and after FY20 are also not directly comparable, because lease accounting (Ind AS 116) moved most rent out of EBITDA. After lease payments, FY26 EBITDA is Rs 54 crore, not Rs 136 crore.
+**Comparability:** FY19 is not fully comparable with later years. Sical Logistics, Way2Wealth and Global Village left the group, and FY19 revenue of Rs 4,264 crore was later restated to Rs 3,569 crore for discontinued businesses. This project uses the figure first reported. EBITDA margins before and after FY20 are also not directly comparable, because lease accounting (Ind AS 116) moved most rent out of EBITDA. EBITDA less lease payments, a measure used in this project and not a standard one, was about Rs 54 crore in FY26, against EBITDA of Rs 136 crore.
 
 ## Files
 
@@ -56,6 +56,17 @@ FY19 is not fully comparable with later years, because Sical Logistics, Way2Weal
 | 2. Supporting schedules | Ratios (12 main ratios), Half_Year_Build, Other_Data, Model_Downside, Model_Recovery, Sources |
 | 3. Additional case study | Timeline, Distress, Red_Flags, Turnaround |
 
+## What is reported and what is assumed
+
+| Type | What it covers |
+|---|---|
+| Reported | FY18 to FY26 annual reports and the first half of FY27 (unaudited) |
+| My estimates | Second half of FY27, FY28 and FY29 in the Base, Downside and Recovery cases |
+| My targets | The four turnaround actions |
+| Hypothetical tests | MACEL write-off and partial recovery of the land advance |
+
+None of the forecasts or targets is company guidance.
+
 ## Using the Excel model
 
 - Change the scenario in the yellow cell on the **Dashboard** (Base, Downside or Recovery).
@@ -72,7 +83,7 @@ FY19 is not fully comparable with later years, because Sical Logistics, Way2Weal
 ## Data and limitations
 
 - Data comes from the company's annual reports (FY18 to FY26) and its unaudited half-year results to September 2026. Page references are in the workbook.
-- Auditors gave a **disclaimer of opinion** for FY20 to FY26, so these numbers are not assured. The checks in the workbook test arithmetic, not the accuracy of the company's figures.
+- The FY20 to FY26 accounts are audited financial statements that carry a **disclaimer of opinion**. This is not the same as unaudited accounts: the auditors reported on them, but could not obtain enough evidence to give an opinion. The numbers are therefore not assured. The checks in the workbook test arithmetic, not the accuracy of the company's figures.
 - FY27 is H1 actual (unaudited) plus an H2 forecast.
 - Forecast tax is a simple 25.17% of profit before tax, with no tax in a loss year. Old tax losses are ignored, so the real tax bill may be lower.
 - External funding in the model is unarranged. No lender has agreed to it.

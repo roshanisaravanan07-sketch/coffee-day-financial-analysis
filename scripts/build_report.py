@@ -163,6 +163,7 @@ q=P('Independent academic and portfolio research. Not investment advice. No rati
 SG=lambda a:wb['Other_Data'][a].value; DI=lambda a:wb['Distress'][a].value; own=h(BS,'teq')[8]-wb['Balance_Sheet']['K31'].value
 avail=DI('C38'); tax_,acc=wb['Balance_Sheet']['K41'].value,SG('K9')
 H('Executive summary')
+P(f'Coffee Day Enterprises reported a profit after tax of ₹{n(pat[8])} crore in FY26 and reduced its borrowings from ₹{n(debt[1])} crore in FY19 to ₹{n(debt[8])} crore in FY26, a reduction of approximately {p(1-debt[8]/debt[1],0)}. However, the reduction in debt does not necessarily indicate a complete financial recovery.')
 P('**Coffee Day has less debt, but it has not yet earned its way out of distress.** Lenders accepted settlements, assets were sold and the cafes returned to positive operating profit. None of this has fixed the two problems that matter most: cash that does not cover loan payments, and equity that depends on one doubtful receivable.')
 def KPI(items):
     tb=d.add_table(rows=1,cols=len(items)); tb.alignment=WD_TABLE_ALIGNMENT.CENTER; tb.autofit=False
@@ -172,13 +173,13 @@ def KPI(items):
         q=c.paragraphs[0]; q.style=st['Table Text']; q.paragraph_format.space_before=Pt(9); q.paragraph_format.space_after=Pt(3); r_=q.add_run(big); r_.bold=True; r_.font.size=Pt(20); r_.font.color.rgb=rgb(AC2)
         q=c.add_paragraph(lab,style='Table Text'); q.paragraph_format.space_after=Pt(9)
     for c in tb.columns: c.width=Cm(W/len(items))
-KPI([(f'₹{n(eb[8])} cr',f'FY26 EBITDA, a margin of {p(em[8])}'),(f'(₹{n(-pbe[8])} cr)','FY26 result before exceptional items'),(f'₹{n(mac[8])} cr','Due from MACEL, above total equity'),(t(ds['Base'][3]),'FY29 DSCR, Base case; 1.0x is needed')])
+KPI([(f'₹{n(eb[8])} cr',f'FY26 EBITDA, a margin of {p(em[8])}'),(f'(₹{n(-pbe[8])} cr)','FY26 result before exceptional items'),(f'₹{n(mac[8])} cr','MACEL dues on the balance sheet, above total equity'),(t(ds['Base'][3]),'FY29 DSCR, Base case; 1.0x is needed')])
 SRC(f'FY26 Annual Report [9]; {AC}. cr = crore. Terms are defined in section 10.')
 P('Main conclusions','Sub Heading')
 BL([f'**Earnings are not yet recurring.** Exceptional gains of ₹{n(h(IS,"exc")[8])} crore were larger than the whole FY26 profit after tax (PAT) of ₹{n(pat[8])} crore.',
 f'**Equity is only as good as MACEL.** Without the ₹{n(mac[8])} crore owed by this promoter-linked company, equity is {mn(aeq[8])} crore.',
 f'**Operations did not repay the debt.** After leases, interest and capital spending, FY26 operations left ₹{n(avail)} crore, against ₹{n(DI("C42"))} crore repaid.',
-f'**Growth alone will not solve the problem.** FY29 debt service coverage (DSCR) is below 1.0x in all three scenarios. Costs matter far more than sales growth.',
+f'**Forecast cash falls short.** In all three FY29 scenarios modelled, operating cash is insufficient to cover the assumed debt service (DSCR below 1.0x). Costs matter far more than sales growth.',
 f'**A turnaround is feasible but fragile.** Four actions could lift DSCR to about {t(AT)} after tax, but the loan settlement behind it is not fully funded.'])
 P('Overall view','Sub Heading')
 P('Coffee Day is a financially fragile company in a conditional recovery. The case would strengthen with a recorded provision or real cash recovery on MACEL, a signed lender plan and a year of profit before exceptional items.')
@@ -186,13 +187,13 @@ P('Coffee Day is a financially fragile company in a conditional recovery. The ca
 H('1. The business is stable, but much smaller')
 P('Coffee Day Enterprises Limited (CDEL) is a listed holding company in Bengaluru [1]. Its value rests on one subsidiary, Coffee Day Global Limited (CDGL), which runs the Cafe Coffee Day outlets and coffee vending machines. Hospitality, including resorts, is small.')
 T('Revenue by segment','₹ crore',['Segment','FY26','Share','H1 FY26','H1 FY27','Growth'],[['Coffee and related','1,093.9',p(1093.93/1116.64),'537.6','576.6',p(576.55/537.56-1)],['Hospitality','22.6',p(22.59/1116.64),'11.6','12.0',p(12.04/11.61-1)],['Other','0.1',p(.12/1116.64),'0.1','0.1','0.0%']],[5.4,2.2,2.2,2.2,2.2,2.2],f'H1 FY27 results [11]; {AC}. Segment figures are before inter-segment eliminations.')
-P('**The network has shrunk, but vending has held.** Cafes fell 76% from FY19 to FY26, while vending machines are back near their earlier number. Vending sells mainly to businesses and carries no store rent, which should make it the steadier part of the group.')
+P('**The network has shrunk, but vending has held.** Cafes fell 76% from FY19 to FY26, while vending machines are back near their earlier number. Vending sells mainly to businesses and carries no store rent.')
 jx=(1,3,5,6,7,8)
 T('Operating scale and performance','₹ crore, unless otherwise stated',['Metric']+[Y[i] for i in jx],[[l]+[n(SG(f'{c}{r_}')) for c in 'DFHIJK'] for l,r_ in(('Cafes (number)',18),('Vending machines (number)',21))]+[[l]+[fm_(v[i]) for i in jx] for l,v,fm_ in(('Group revenue',rev,n),('EBITDA',eb,n),('EBITDA margin',em,p),('Gross margin',RT('gm'),p))],[5.2]+[1.87]*6,f'{AR} [2-9]; {AC}. All nine years are in Appendix A.')
 P(f'**Margin, not demand, is the operating problem.** Revenue grew {p(RT("g")[8])} in FY26 and 7.1% in the first half of FY27. But materials cost rose from 43% of revenue in FY24 to 50% in FY26, which took the EBITDA margin from {p(em[6])} to {p(em[8])}. The first half of FY27 is better, at {p(OC("h_m"))}, because materials eased to 47% of revenue [11].')
 lp=[wb['Cash_Flow'][f'{c}22'].value for c in 'CDEFGHIJK']; mi=wb['Balance_Sheet']['K31'].value
-P(f'**EBITDA leaves out most of the rent.** Since FY20, the lease accounting standard (Ind AS 116) has moved most rent into depreciation and interest, so EBITDA before and after FY20 is not directly comparable. After ₹{n(-lp[8])} crore of lease payments, FY26 EBITDA of ₹{n(eb[8])} crore falls to ₹{n(eb[8]+lp[8])} crore.')
-P('**The fall since FY19 is only partly operational.** Group revenue is 74% lower, but about half of the drop to FY21 came from businesses that were sold or left the group. Coffee revenue is 46% below FY19.')
+P(f'**EBITDA leaves out most of the rent.** Since FY20, the lease accounting standard (Ind AS 116) has moved most rent into depreciation and interest, so EBITDA before and after FY20 is not directly comparable. EBITDA less lease payments, a measure used here and not a standard one, was about ₹{n(eb[8]+lp[8])} crore in FY26, against EBITDA of ₹{n(eb[8])} crore.')
+P('**The fall since FY19 is only partly operational.** Group revenue is 74% lower, but about half of the drop to FY21 came from businesses that left the group. FY19 revenue was later restated to ₹3,569 crore for this reason [3]. Coffee revenue is 46% below FY19.')
 # ---------- 2
 H('2. Reported profit overstates the recovery')
 FIG('Profit before exceptional items and PAT, FY18 to FY26','profit_quality',f'{AR}; {AC}.','Bar chart comparing profit before exceptional items with profit after tax')
@@ -205,7 +206,7 @@ P(f'**Cash flow is more encouraging than profit.** Operating cash flow has staye
 # ---------- 3
 H('3. Equity depends on one doubtful receivable')
 FIG('Reported equity and equity excluding MACEL dues, FY19 to FY26','equity_macel',f'{AR}; {AC}. Total equity includes minority interests (₹{n(mi)} crore in FY26).','Bar chart of reported equity and equity excluding MACEL dues')
-P(f'**Very large sums were advanced to a promoter-linked company.** The group advanced ₹2,227 crore to Mysore Amalgamated Coffee Estates Limited (MACEL) in FY19 [2]. An investigation reported in 2020 put total dues at ₹3,535 crore, most of it advanced after March 2019 [3]. ₹{n(mac[8])} crore is still on the balance sheet with no provision, and only about ₹16 crore was recovered in FY26 [9]. Arbitration is in progress [11].')
+P(f'**Very large sums were advanced to a promoter-linked company.** The group advanced ₹2,227 crore to Mysore Amalgamated Coffee Estates Limited (MACEL) in FY19 [2]. An investigation reported in 2020 put total dues at ₹3,535 crore, most of it advanced after March 2019 [3]. ₹{n(mac[8])} crore is still on the consolidated balance sheet with no provision. Total dues, including those owed to a joint venture, are ₹{n(SG("K7"))} crore. Only about ₹16 crore was recovered in FY26 [9]. Arbitration is in progress [11].')
 P('**This affects the going-concern case.** The company supports its going-concern basis with group net worth of ₹3,197 crore at September 2026 [11]. The MACEL dues are larger than that. The table shows how much must be recovered for equity to be real.')
 T('FY26 equity at different levels of MACEL recovery','₹ crore',['Share of dues recovered','0%','3%','10%','25%','50%','100%'],[['Total equity']+[n(aeq[8]+k*mac[8]) for k in(0,.03,.1,.25,.5,1)],['Also without the ₹275 crore land advance']+[n(aeq[8]-275+k*mac[8]) for k in(0,.03,.1,.25,.5,1)]],[5.6]+[1.8]*6,f'{AC}. Tax effects are ignored.')
 P(f'**Equity breaks even at a recovery of only about {p(-aeq[8]/mac[8],0)}, but no evidence supports any particular level.** The auditors cannot say how much is recoverable [9]. Any provision would come straight out of equity, although it would use no cash.')
@@ -221,7 +222,7 @@ P(f'**Leverage looks moderate at {t(RT("dx")[8])} EBITDA, but EBIT covers only {
 P(f'**Some claims sit outside the headline debt.** They include ₹{n(tax_,1)} crore of tax liabilities, ₹{n(acc,1)} crore of accrued interest and a ₹{n(cell("Assumptions","E68"),1)} crore guarantee for Sical that lenders have invoked but the company has not booked [9, 11]. The tax and interest alone total ₹{n(tax_+acc)} crore, more than three times the Base-case cash available for lenders in FY29.')
 # ---------- 5
 H('5. Governance and audit concerns remain open')
-P('**No year since FY19 has assured accounts.** Auditors gave a disclaimer of opinion for FY20 to FY26, meaning that they could not obtain enough evidence to give an opinion [3-9, 12]. The reviewers did the same for the first half of FY27, citing MACEL, loan defaults, an unconfirmed lender balance of ₹47.9 crore, the ₹275 crore land advance and going concern [11].')
+P('**No year since FY19 has assured accounts.** Auditors gave a disclaimer of opinion for FY20 to FY26, meaning that they could not obtain enough evidence to give an opinion [3-9, 12]. This is not the same as unaudited accounts: the auditors reported on them, but gave no assurance. The reviewers did the same for the first half of FY27, citing MACEL, loan defaults, an unconfirmed lender balance of ₹47.9 crore, the ₹275 crore land advance and going concern [11].')
 T('Key events','',['Date','Event','Significance'],[
 ['May 2019','Current loans rise from ₹137 crore to ₹919 crore in one year [10]','Earliest public warning, two months before the crisis'],
 ['July 2019','Founder V.G. Siddhartha dies [3]','Triggers the crisis and an investigation'],
@@ -236,7 +237,7 @@ P('**The practical cost is uncertainty.** Without assured accounts, lenders pric
 # ---------- 6
 A_=lambda c,r:cell('Assumptions',f'{c}{r}'); la=float(A_('F',58))*275
 H('6. Outlook: cash does not cover loan payments')
-P('The forecast links the income statement, balance sheet and cash flow. FY27 combines published first-half results with a forecast second half. The three scenarios are analyst assumptions, not company guidance, and none includes the turnaround plan.')
+P('The forecast links the income statement, balance sheet and cash flow. FY27 combines published first-half results with a forecast second half. The three scenarios are analyst estimates, not company guidance, and none includes the turnaround plan. The MACEL write-off and the land advance recovery are hypothetical tests.')
 FIG('EBITDA and borrowings by scenario, FY26 to FY29','scenarios',f'{AC}. Borrowings include assumed new debt, which is unarranged. E = forecast.','Two line charts of EBITDA and borrowings for three scenarios')
 T('FY29 assumptions and results','₹ crore, unless otherwise stated',['','FY26 actual','Base','Downside','Recovery'],[[l,a_]+[fm_(float(A_('F',r+i))) for i in range(3)] for l,a_,r,fm_ in(('Revenue growth',p(RT('g')[8]),5,p),('Materials, % of revenue',p(float(A_('C',8))),8,p),('Loan repayment',n(float(A_('C',29))),29,n))]+[[l,fm_(f('Base',k)[0])]+[fm_(f(sc,k)[3]) for sc in('Base','Downside','Recovery')] for l,k,fm_ in(('EBITDA','ebitda',n),('EBITDA margin','em',p),('PAT','pat',n),('DSCR','ds',t),('External funding needed (unarranged)','gap',n))],[6.4,2.5,2.5,2.5,2.5],f'FY26 Annual Report [9]; {AC}. Recovery also pays ₹50 crore to former debenture holders.')
 BL([f'**Base:** EBITDA reaches ₹{n(bf[3])} crore, but repayments rise to ₹60 crore. Cash would turn {mn(cell("Scenarios","F57"))} crore without ₹{n(gap["Base"])} crore of new funding that no lender has agreed.',
@@ -279,7 +280,7 @@ P('**Coffee Day is not a completed turnaround. It is a fragile company in a cond
 H('Method',2)
 P('The analysis uses consolidated accounts from nine annual reports and an Excel model. The model recalculates PAT, total assets, the balance sheet and cash for each year, and all 36 checks agree with the annual reports within ₹0.05 crore. This shows consistency, not that the reported figures are right.')
 H('Limitations',2)
-BL(['FY20 to FY26 accounts carry audit disclaimers, and first-half FY27 results are unaudited.','Business disposals, and the lease accounting change in FY20, limit comparison across years.',f'Forecast tax is simplified to {p(cell("Assumptions","D%d"%R["Assumptions"]["tx"]),2)} of profit, and past tax losses are not modelled.','Loan repayments after FY27 are estimates, because no full CDGL schedule is public. DSCR excludes the tax and accrued interest described in section 4.','Cafe-level results are not public, and competitors are not compared.'])
+BL(['FY20 to FY26 accounts are audited statements with a disclaimer of opinion. First-half FY27 results are unaudited.','Business disposals, and the lease accounting change in FY20, limit comparison across years.',f'Forecast tax is simplified to {p(cell("Assumptions","D%d"%R["Assumptions"]["tx"]),2)} of profit, and past tax losses are not modelled.','Loan repayments after FY27 are estimates, because no full CDGL schedule is public. DSCR excludes the tax and accrued interest described in section 4.','Cafe-level results are not public, and competitors are not compared.'])
 H('Terms',2)
 P('**EBITDA:** operating profit before depreciation, interest and tax, excluding other income and exceptional items. **DSCR:** cash after leases and capital spending, divided by interest and loan repayments due. **Adjusted quick ratio:** cash, bank balances, investments and trade receivables, divided by current liabilities. **FY26:** the year to 31 March 2026. **H1:** April to September.')
 # ---------- references
