@@ -16,7 +16,9 @@ Historical period: FY2018 to FY2026. Forecast: FY2027 to FY2029. Main tool: Micr
 
 ## Main question
 
-Coffee Day reported profit after tax (PAT) of Rs 210 crore in FY26 and has cut its borrowings by 92% since FY19. Has the company really recovered?
+Coffee Day Enterprises reported a profit after tax (PAT) of Rs 210 crore in FY26 and reduced its borrowings from Rs 7,213 crore in FY19 to Rs 579 crore in FY26, a reduction of approximately 92%. However, the reduction in debt does not necessarily indicate a complete financial recovery.
+
+**Has the company really recovered?**
 
 ## Main findings
 
